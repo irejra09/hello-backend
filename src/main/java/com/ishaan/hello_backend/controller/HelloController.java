@@ -24,7 +24,7 @@ public class HelloController {
 
     @GetMapping("/bye")
     public String sayBye() {
-        return "Goodbye!";
+        return "Goodbye! See you in the next class.";
     }
 
     @GetMapping("/restaurants")
