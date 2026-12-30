@@ -6,6 +6,7 @@ import com.ishaan.hello_backend.service.RestaurantService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -30,8 +31,11 @@ public class HelloController {
     }
 
     @GetMapping("/restaurants")
-    public List<Restaurant> getRestaurants() {
-        return restaurantService.getAllRestaurants();
+    public List<Restaurant> getRestaurants(@RequestParam(required = false) String city) {
+        if(city == null) {
+            return restaurantService.getAllRestaurants();
+        }
+        return restaurantService.getRestaurantsByCity(city);
     }
 
     @GetMapping("/restaurants/featured")

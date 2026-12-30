@@ -3,6 +3,7 @@ package com.ishaan.hello_backend.service;
 import com.ishaan.hello_backend.model.Restaurant;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -42,5 +43,15 @@ public class RestaurantService {
             }
         }
         return null;
+    }
+
+    public List<Restaurant> getRestaurantsByCity(String city) {
+        List<Restaurant> result = new ArrayList<>();
+        for(Restaurant restaurant : restaurants) {
+            if(restaurant.getCity().equalsIgnoreCase(city)) {
+                result.add(restaurant);
+            }
+        }
+        return result;
     }
 }
