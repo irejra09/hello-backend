@@ -15,10 +15,12 @@ public class RestaurantService {
     );
 
     public RestaurantService() {
+
         System.out.println("RestaurantService Object created by Spring");
     }
 
     public List<Restaurant> getAllRestaurants() {
+
         return restaurants;
     }
 
@@ -31,5 +33,14 @@ public class RestaurantService {
             }
         }
         return best;
+    }
+
+    public Restaurant getRestaurantByName(String name) {
+        for (Restaurant restaurant : restaurants) {
+            if(restaurant.getName().equalsIgnoreCase(name)) {
+                return restaurant;
+            }
+        }
+        return null;
     }
 }

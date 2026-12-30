@@ -3,7 +3,9 @@ package com.ishaan.hello_backend.controller;
 import com.ishaan.hello_backend.model.Cafe;
 import com.ishaan.hello_backend.model.Restaurant;
 import com.ishaan.hello_backend.service.RestaurantService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -35,6 +37,16 @@ public class HelloController {
     @GetMapping("/restaurants/featured")
     public Restaurant getFeaturedRestaurant() {
         return restaurantService.getFeaturedRestaurant();
+    }
+
+    @GetMapping("/restaurants/{name}")
+    public ResponseEntity<Restaurant> getRestaurantByName(@PathVariable String name) {
+        Restaurant restaurant = restaurantService.getRestaurantByName(name);
+        if(restaurant == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(restaurant);
     }
 
     @GetMapping("/cafes")
